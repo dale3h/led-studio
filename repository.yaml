@@ -1,0 +1,5 @@
+# Makes this GitHub repository addable as an app repository in Home Assistant (Settings > Apps > Install app >
+# three-dot menu > Repositories; "Add-ons" in older versions). The app itself is in led-studio-app/.
+name: LED Studio
+url: https://github.com/Kloozek09/LED-Studio
+maintainer: Kloozek09
