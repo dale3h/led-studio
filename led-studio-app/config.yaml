@@ -1,0 +1,37 @@
+# LED Studio as a Home Assistant app. It runs the same container image as INSTALL-DOCKER.md describes, which
+# docker.yml publishes to ghcr.io/kloozek09/led-studio, so there is nothing to build here.
+#
+# When a new version is released:
+#  - "version" below must be the same as the tag of the image for that release (a release publishes a tag named
+#    after the release's git tag), or Home Assistant cannot pull the image. Change it, and copy the new entries of
+#    ../CHANGELOG.md into CHANGELOG.md beside this file: that is the changelog Home Assistant shows.
+#  - Home Assistant only offers an update to its users when "version" changes.
+name: LED Studio
+version: "1.392"
+slug: led_studio
+description: Design light effects on a 3D view of your lights, and play them from your phone. For Twinkly, Philips Hue and Govee lights.
+url: https://github.com/Kloozek09/LED-Studio
+
+# The image is built for amd64, arm64 and arm/v7 (docker.yml); Home Assistant supports the first two.
+arch:
+  - amd64
+  - aarch64
+image: ghcr.io/kloozek09/led-studio
+
+# The image starts its own program as its first process (the same way "docker run" in INSTALL-DOCKER.md does).
+init: false
+
+# On the host's own network, so that the Setup Wizard's search can find the lights and the lights can answer it
+# (the same reason compose.yaml uses "network_mode: host"). The program opens these two ports itself;
+# "ports" is here so that Home Assistant can describe them and build the Open Web UI link.
+host_network: true
+ports:
+  8080/tcp: 8080
+  8443/tcp: 8443
+ports_description:
+  8080/tcp: "LED Studio (/studio/) and the Remote for phones (/)"
+  8443/tcp: "Secure Remote: the phone's camera needs https for mapping the lights"
+webui: "http://[HOST]:[PORT:8080]/studio/"
+
+# Nothing is mapped in on purpose: everything of the user's (lights' setup, effects, scenes, settings, logs) is kept
+# in the app's own /data folder, which is part of Home Assistant's backups.
