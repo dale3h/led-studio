@@ -7,7 +7,7 @@
 #    ../CHANGELOG.md into CHANGELOG.md beside this file: that is the changelog Home Assistant shows.
 #  - Home Assistant only offers an update to its users when "version" changes.
 name: LED Studio
-version: "1.392"
+version: "v1.392"
 slug: led_studio
 description: Design light effects on a 3D view of your lights, and play them from your phone. For Twinkly, Philips Hue and Govee lights.
 url: https://github.com/Kloozek09/LED-Studio
